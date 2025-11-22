@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-3">Detect Fake or Real News</h2>
+<p class="text-secondary mb-4">
+    Paste any news headline or article snippet below. Our ML model will classify it as
+    <span class="badge badge-real">REAL</span> or
+    <span class="badge badge-fake">FAKE</span>
+    using features learned from an offline CSV dataset.
+</p>
+
+<form action="/predict" method="POST" novalidate>
+    <div class="mb-3">
+        <label for="news_text" class="form-label">News Text</label>
+        <textarea
+            class="form-control"
+            id="news_text"
+            name="news_text"
+            rows="7"
+            placeholder="Example: Government announces new initiative to support farmers across the country..."
+            required
+        >{{ raw_text }}</textarea>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center">
+        <button type="submit" class="btn btn-primary px-4">
+            🔍 Analyze
+        </button>
+        <span class="text-muted small">
+            Powered by TF-IDF + ML (LogReg / SVM / PA)
+        </span>
+    </div>
+</form>
+
+<hr class="my-4" />
+
+{% if prediction %}
+    <div class="mt-3">
+        <h5 class="mb-2">Prediction</h5>
+        {% if prediction == "FAKE" %}
+            <span class="badge badge-fake px-3 py-2 fs-6">FAKE NEWS</span>
+        {% elif prediction == "REAL" %}
+            <span class="badge badge-real px-3 py-2 fs-6">REAL NEWS</span>
+        {% else %}
+            <span class="badge bg-secondary px-3 py-2 fs-6">{{ prediction }}</span>
+        {% endif %}
+
+        {% if confidence %}
+            <p class="mt-3 mb-0 text-secondary">
+                Model confidence: <strong>{{ "%.2f"|format(confidence) }}%</strong>
+            </p>
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}

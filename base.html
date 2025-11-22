@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fake News Detection System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Simple CDN for styling (no build tools needed) -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
+    />
+
+    <style>
+        body {
+            background: #0f172a;
+            color: #e5e7eb;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .app-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+        .card-app {
+            background: #020617;
+            border-radius: 18px;
+            border: 1px solid #1f2937;
+            box-shadow: 0 18px 45px rgba(0,0,0,0.6);
+        }
+        textarea {
+            resize: vertical;
+        }
+        .badge-real {
+            background: #16a34a;
+        }
+        .badge-fake {
+            background: #dc2626;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-dark" style="background:#020617;border-bottom:1px solid #1f2937;">
+    <div class="container-fluid">
+        <span class="navbar-brand mb-0 h1">
+            🛰️ Fake News Detection System
+        </span>
+        <span class="text-secondary small">
+            ML + TF-IDF • Offline CSV • No APIs
+        </span>
+    </div>
+</nav>
+
+<div class="app-container">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-xl-7">
+                <div class="card card-app p-4 p-md-5">
+                    {% block content %}{% endblock %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    Built for Hackathon • Machine Learning Fake News Classifier (Offline)
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
