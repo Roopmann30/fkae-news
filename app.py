@@ -22,15 +22,11 @@ def load_or_init_model():
         model = joblib.load(MODEL_PATH)
         vectorizer = joblib.load(VEC_PATH)
     else:
-        # If model not found, you can either:
-        # 1. Train automatically (if CSV exists), or
-        # 2. Show error in UI.
         print("[WARNING] Model files not found. Please run training script first.")
         model = None
         vectorizer = None
 
-    # we only need detector for text cleaning
-    detector = FakeNewsDetector(csv_path="dummy.csv")  # csv_path unused here
+    detector = FakeNewsDetector(csv_path="dummy.csv")  
 
 
 @app.route("/", methods=["GET"])
@@ -65,12 +61,9 @@ def predict():
 
     if hasattr(model, "predict_proba"):
         proba = model.predict_proba(vec)[0]
-        # Assume binary classification, take max probability
         confidence = float(proba.max()) * 100.0
     else:
         confidence = None
-
-    # Map label for nicer display if you use 0/1
     display_label = str(pred_label).upper()
 
     return render_template(
@@ -84,3 +77,4 @@ def predict():
 if __name__ == "__main__":
     load_or_init_model()
     app.run(debug=True)
+
